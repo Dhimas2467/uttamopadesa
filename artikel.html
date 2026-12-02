@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artikel dan Piwulangan | Uttamopadesa</title>
+<meta name="description" content="Kumpulan artikel dan piwulangan Kawruh Uttamopadesa tentang kehidupan, pemurnian Cipta, Rasa, dan Karsa.">
+<meta name="theme-color" content="#244b3c">
+
+<style>
+:root{
+  --hijau:#244b3c;
+  --krem:#f8f7f1;
+  --kartu:#f0eee4;
+  --teks:#354252;
+  --emas:#b58b35;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.8;
+  color:var(--teks);
+  background:var(--krem) url('kertas-kuno.jpg') center top / cover fixed;
+}
+
+header{
+  padding:22px 16px;
+  text-align:center;
+  color:white;
+  background:var(--hijau);
+}
+
+.simbol-utama{
+  display:block;
+  width:min(55%,175px);
+  height:auto;
+  margin:0 auto 8px;
+  object-fit:contain;
+}
+
+header h1{
+  margin:6px 0 0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(25px,5vw,36px);
+  line-height:1.3;
+  letter-spacing:1px;
+}
+
+header p{
+  margin:4px 0 0;
+  font-size:16px;
+}
+
+nav{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 8px;
+  background:#eeede5;
+}
+
+nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  padding:7px 11px;
+  border:1px solid var(--hijau);
+  border-radius:7px;
+  background:var(--hijau);
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+nav a:hover,
+nav a.terpilih{
+  background:var(--emas);
+  border-color:var(--emas);
+  color:white;
+}
+
+nav a.tombol-beranda{
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  padding:0;
+}
+
+nav a.tombol-beranda svg{
+  display:block;
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:white;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+main{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  padding:20px 20px 30px;
+}
+
+h2{
+  margin:0 0 14px;
+  color:var(--hijau);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(23px,4.5vw,31px);
+  line-height:1.35;
+}
+
+p{margin:8px 0 14px}
+
+.pemisah{
+  height:1px;
+  margin:20px 0;
+  border:0;
+  background:#dedbd0;
+}
+
+.keterangan-artikel{
+  margin-bottom:22px;
+  padding:16px 20px;
+  border-left:4px solid var(--emas);
+  border-radius:10px;
+  background:#e7eee5;
+  color:var(--hijau);
+}
+
+.keterangan-artikel h2{
+  margin:0 0 5px;
+  font-size:clamp(21px,4vw,27px);
+  color:var(--hijau);
+}
+
+.keterangan-artikel p{
+  margin:0;
+  font-size:15px;
+  line-height:1.65;
+}
+
+.kartu-artikel{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:20px;
+  border-radius:12px;
+  background:var(--kartu);
+}
+
+.kartu-artikel+.kartu-artikel{
+  margin-top:18px;
+}
+
+.gambar-artikel{
+  flex:0 0 130px;
+  width:130px;
+  height:155px;
+  object-fit:contain;
+  border-radius:8px;
+}
+
+.judul-artikel{
+  display:inline-block;
+  margin-bottom:8px;
+  color:var(--hijau);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:21px;
+  font-weight:bold;
+  line-height:1.4;
+  text-decoration:none;
+}
+
+.judul-artikel:hover{
+  color:var(--emas);
+  text-decoration:underline;
+}
+
+.tautan{
+  display:inline-block;
+  margin-top:3px;
+  padding:8px 15px;
+  border-radius:7px;
+  background:var(--hijau);
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.tautan:hover{
+  background:var(--emas);
+  color:white;
+}
+
+.navigasi-artikel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:22px;
+  padding:14px 0;
+}
+
+.navigasi-artikel button{
+  border:0;
+  border-radius:7px;
+  padding:10px 13px;
+  background:var(--hijau);
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.navigasi-artikel button:hover:not(:disabled){
+  background:var(--emas);
+}
+
+.navigasi-artikel button:disabled{
+  background:#c9c9c1;
+  color:#68685f;
+  cursor:not-allowed;
+}
+
+#nomor-halaman-artikel{
+  font-size:13px;
+  color:var(--teks);
+  text-align:center;
+}
+
+.tautan-blog{
+  max-width:900px;
+  margin:0 auto;
+  padding:18px 15px 25px;
+  text-align:center;
+  border-top:1px solid #dedbd0;
+}
+
+.tautan-blog a{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:8px;
+  background:var(--hijau);
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.tautan-blog a:hover{
+  background:var(--emas);
+}
+
+footer{
+  padding:18px 12px;
+  color:white;
+  background:var(--hijau);
+  text-align:center;
+  font-size:13px;
+}
+
+footer p{margin:0}
+
+#kembali-atas{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:999;
+  display:none;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:var(--hijau);
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+  line-height:1;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+  cursor:pointer;
+}
+
+#kembali-atas:hover{
+  background:var(--emas);
+}
+
+@media(max-width:560px){
+
+  .navigasi-artikel{gap:6px}
+
+  .navigasi-artikel button{
+    padding:9px 8px;
+    font-size:11px;
+  }
+
+  #nomor-halaman-artikel{font-size:11px}
+
+  header{padding:18px 12px}
+
+  .simbol-utama{width:min(55%,155px)}
+
+  header p{font-size:15px}
+
+  nav{
+    gap:5px;
+    padding:12px 5px;
+  }
+
+  nav a{
+    padding:7px 8px;
+    font-size:11px;
+  }
+
+  nav a.tombol-beranda{
+    flex-basis:30px;
+    width:30px;
+    height:30px;
+  }
+
+  main{padding:17px 17px 25px}
+
+  .keterangan-artikel{
+    padding:13px 15px;
+    margin-bottom:18px;
+  }
+
+  .keterangan-artikel p{
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  .kartu-artikel{
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    padding:16px;
+  }
+
+  .gambar-artikel{
+    width:100%;
+    height:145px;
+    flex-basis:auto;
+  }
+
+  .judul-artikel{font-size:20px}
+}
+
+@media(max-width:360px){
+
+  nav{
+    gap:4px;
+    padding-left:4px;
+    padding-right:4px;
+  }
+
+  nav a{
+    padding:7px 6px;
+    font-size:10px;
+  }
+
+  nav a.tombol-beranda{
+    flex-basis:28px;
+    width:28px;
+    height:28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="simbol-uttamopadesa.png"
+     alt="Simbol resmi Uttamopadesa"
+     class="simbol-utama">
+
+<h1>UTTAMOPADESA</h1>
+<p>Kawruh dan Laku Kehidupan</p>
+</header>
+
+<nav aria-label="Menu utama">
+
+<a href="index.html#beranda"
+   class="tombol-beranda"
+   aria-label="Beranda"
+   title="Beranda">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 10.5 12 3l9 7.5"></path>
+    <path d="M5.5 9.5V21h13V9.5"></path>
+    <path d="M9.5 21v-7h5v7"></path>
+  </svg>
+</a>
+
+<a href="artikel.html" class="terpilih">Artikel</a>
+
+<a href="landasan.html">Landasan</a>
+
+<a href="index.html#dokumentasi">Daftar Isi</a>
+
+</nav>
+
+<main>
+
+<section id="halaman-artikel">
+
+<div class="keterangan-artikel">
+<h2>Artikel dan Piwulangan</h2>
+<p>
+Kumpulan artikel dan piwulangan mengenai Kawruh Uttamopadesa
+yang membahas pemahaman kehidupan, jatining diri,
+pemurnian Cipta, Rasa, dan Karsa, serta penerapannya
+dalam laku kehidupan sehari-hari.
+</p>
+</div>
+
+<div id="daftar-artikel" aria-live="polite"></div>
+
+<div id="navigasi-artikel"
+     class="navigasi-artikel"
+     aria-label="Navigasi halaman artikel">
+
+<button id="artikel-sebelumnya" type="button" disabled>
+← Artikel Sebelumnya
+</button>
+
+<span id="nomor-halaman-artikel">Halaman 1</span>
+
+<button id="artikel-berikutnya" type="button">
+Artikel Berikutnya →
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<div class="tautan-blog">
+<a href="https://dhimas2467.github.io/katalog-buku-uttamopadesa/"
+   target="_blank"
+   rel="noopener noreferrer">
+↗ Pustaka Uttamopadesa
+</a>
+</div>
+
+<div id="footer-container"></div>
+
+<script src="footer.js"></script>
+
+<button id="kembali-atas"
+        type="button"
+        aria-label="Kembali ke atas"
+        title="Kembali ke atas">↑</button>
+
+<script src="daftar-artikel.js"></script>
+
+<script>
+
+var artikelPerHalaman = 3;
+var halamanArtikel = 0;
+
+var semuaArtikel = Array.isArray(window.DAFTAR_ARTIKEL)
+  ? window.DAFTAR_ARTIKEL
+  : [];
+
+function buatKartuArtikel(artikel){
+
+  var kartu = document.createElement('article');
+  kartu.className = 'kartu-artikel';
+
+  var gambar = document.createElement('img');
+  gambar.src = artikel.gambar;
+  gambar.alt = artikel.alt || artikel.judul;
+  gambar.className = 'gambar-artikel';
+
+  var isi = document.createElement('div');
+
+  var judul = document.createElement('a');
+  judul.href = artikel.url;
+  judul.className = 'judul-artikel';
+  judul.textContent = artikel.judul;
+
+  var ringkasan = document.createElement('p');
+  ringkasan.textContent = artikel.ringkasan;
+
+  var tautan = document.createElement('a');
+  tautan.href = artikel.url;
+  tautan.className = 'tautan';
+  tautan.textContent = 'Baca Artikel →';
+
+  isi.append(judul, ringkasan, tautan);
+  kartu.append(gambar, isi);
+
+  return kartu;
+}
+
+function tampilkanArtikel(){
+
+  var wadah = document.getElementById('daftar-artikel');
+  wadah.replaceChildren();
+
+  var mulai = halamanArtikel * artikelPerHalaman;
+
+  semuaArtikel.slice(
+    mulai,
+    mulai + artikelPerHalaman
+  ).forEach(function(artikel){
+    wadah.appendChild(buatKartuArtikel(artikel));
+  });
+
+  var totalHalaman = Math.max(
+    1,
+    Math.ceil(semuaArtikel.length / artikelPerHalaman)
+  );
+
+  document.getElementById('nomor-halaman-artikel').textContent =
+    'Halaman ' + (halamanArtikel + 1) + ' dari ' + totalHalaman;
+
+  document.getElementById('artikel-sebelumnya').disabled =
+    halamanArtikel === 0;
+
+  document.getElementById('artikel-berikutnya').disabled =
+    halamanArtikel >= totalHalaman - 1;
+}
+
+document.getElementById('artikel-sebelumnya')
+.addEventListener('click',function(){
+
+  if(halamanArtikel > 0){
+    halamanArtikel--;
+    tampilkanArtikel();
+  }
+
+});
+
+document.getElementById('artikel-berikutnya')
+.addEventListener('click',function(){
+
+  if((halamanArtikel + 1) * artikelPerHalaman < semuaArtikel.length){
+    halamanArtikel++;
+    tampilkanArtikel();
+  }
+
+});
+
+window.addEventListener('load',function(){
+
+  tampilkanArtikel();
+
+});
+
+var tombolKembaliAtas =
+  document.getElementById('kembali-atas');
+
+window.addEventListener('scroll',function(){
+
+  tombolKembaliAtas.style.display =
+    window.scrollY > 250 ? 'block' : 'none';
+
+});
+
+tombolKembaliAtas.addEventListener('click',function(){
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+});
+
+</script>
+
+</body>
+</html>
