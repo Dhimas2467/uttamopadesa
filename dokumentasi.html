@@ -1,273 +1,313 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perpustakaan Digital | Uttamopadesa</title>
-<meta name="theme-color" content="#244b3c">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Pustaka Uttamopadesa</title>
 
-<style>
-:root{
-  --hijau:#244b3c;
-  --krem:#f8f7f1;
-  --teks:#354252;
-  --emas:#b58b35;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
-  color:var(--teks);
-  background:var(--krem) url('kertas-kuno.jpg') center top/cover fixed;
-}
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:25px 17px 35px;
-}
-h2,h3{
-  color:var(--hijau);
-  font-family:Georgia,"Times New Roman",serif;
-}
-h2{
-  margin-top:0;
-  font-size:28px;
-}
-.tata-letak{
-  display:grid;
-  grid-template-columns:280px 1fr;
-  gap:20px;
-  align-items:start;
-}
-.katalog,.area-baca{
-  background:#fbf8ed;
-  border:1px solid #e8dfc9;
-  border-radius:10px;
-  padding:17px;
-}
-.katalog h3,.area-baca h3{margin-top:0}
-#cari{
-  width:100%;
-  padding:11px;
-  border:1px solid #d8d2c3;
-  border-radius:7px;
-  font-size:14px;
-  margin-bottom:12px;
-}
-.daftar-buku{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  max-height:600px;
-  overflow-y:auto;
-}
-.item-buku{
-  width:100%;
-  padding:11px;
-  text-align:left;
-  border:1px solid #e5ddca;
-  border-radius:7px;
-  background:#fffdf7;
-  color:var(--teks);
-  cursor:pointer;
-  font-size:14px;
-}
-.item-buku:hover{
-  border-color:var(--emas);
-}
-.item-buku.aktif{
-  background:var(--hijau);
-  color:white;
-  border-color:var(--hijau);
-}
-.keterangan{
-  font-size:13px;
-  color:#777;
-  margin-top:12px;
-}
-.judul-terpilih{
-  margin:0 0 12px;
-  color:var(--hijau);
-}
-.pembaca{
-  display:block;
-  width:100%;
-  height:75vh;
-  min-height:450px;
-  border:1px solid #d8d2c3;
-  border-radius:7px;
-  background:white;
-}
-.tombol{
-  display:inline-block;
-  margin:10px 0 0;
-  padding:9px 15px;
-  border-radius:7px;
-  background:var(--hijau);
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-}
-.tombol:hover{background:var(--emas)}
-footer{
-  padding:18px 12px;
-  color:white;
-  background:var(--hijau);
-  text-align:center;
-  font-size:13px;
-}
-@media(max-width:760px){
-  .tata-letak{grid-template-columns:1fr}
-  .daftar-buku{max-height:260px}
-  .pembaca{
-    height:68vh;
-    min-height:400px;
-  }
-}
-@media(max-width:560px){
-  .katalog,.area-baca{padding:13px}
-}
-</style>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #302b21;
+      background: #e8dfca url("kertas-kuno.jpg") center/cover fixed;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .tata-letak {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 18px;
+      background: rgba(255, 252, 242, 0.95);
+      border: 1px solid #c8b98f;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(45, 35, 18, 0.12);
+    }
+
+    .panel h3 {
+      margin: 0 0 15px;
+      padding-bottom: 10px;
+      color: #244b3c;
+      border-bottom: 2px solid #b58b35;
+      font-size: 19px;
+    }
+
+    .pencarian {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 13px;
+      border: 1px solid #b9aa87;
+      border-radius: 5px;
+      background: #fffdf7;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .pencarian:focus {
+      border-color: #244b3c;
+      box-shadow: 0 0 0 2px rgba(36, 75, 60, 0.12);
+    }
+
+    .daftar-buku {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      height: 420px;
+      overflow-y: auto;
+      padding: 2px 7px 2px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #b58b35 #eee5d2;
+    }
+
+    .tombol-buku {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d5c9aa;
+      border-radius: 5px;
+      background: #f8f3e6;
+      color: #302b21;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tombol-buku:hover {
+      background: #e9dfc5;
+      border-color: #b58b35;
+    }
+
+    .tombol-buku.aktif {
+      background: #244b3c;
+      border-color: #244b3c;
+      color: #fff;
+    }
+
+    .tidak-ditemukan {
+      padding: 12px 5px;
+      color: #776c57;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .judul-terpilih {
+      margin: 0 0 14px;
+      color: #244b3c;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .pembaca {
+      display: block;
+      width: 100%;
+      height: 720px;
+      border: 1px solid #c8b98f;
+      border-radius: 5px;
+      background: #fff;
+    }
+
+    .tautan-pdf {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 17px;
+      border-radius: 5px;
+      background: #244b3c;
+      color: #fff;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .tautan-pdf:hover {
+      background: #35654f;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 18px 15px;
+      border-top: 1px solid #c8b98f;
+      color: #625842;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 18px 12px;
+      }
+
+      .tata-letak {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .daftar-buku {
+        height: 240px;
+      }
+
+      .pembaca {
+        height: 68vh;
+        min-height: 400px;
+      }
+
+      .judul-terpilih {
+        font-size: 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<main>
+  <main>
+    <div class="tata-letak">
 
-<h2>PERPUSTAKAAN DIGITAL</h2>
+      <!-- KATALOG PUSTAKA -->
+      <section class="panel">
+        <h3>Katalog Pustaka</h3>
 
-<p>
-Pilih judul pustaka pada daftar untuk membaca buku secara langsung
-melalui pembaca PDF di halaman ini.
-</p>
+        <input
+          type="search"
+          id="pencarian"
+          class="pencarian"
+          placeholder="Cari judul buku..."
+          aria-label="Cari judul buku"
+        >
 
-<div class="tata-letak">
+        <div id="daftar-buku" class="daftar-buku"></div>
+      </section>
 
-  <aside class="katalog">
-    <h3>Daftar Buku</h3>
+      <!-- RUANG BACA -->
+      <section class="panel">
+        <h3>Ruang Baca</h3>
 
-    <input
-      type="search"
-      id="cari"
-      placeholder="Cari judul buku..."
-      aria-label="Cari judul buku">
+        <h4 id="judul-terpilih" class="judul-terpilih">
+          Hakikat Kawruh Sejati
+        </h4>
 
-    <div class="daftar-buku" id="daftar-buku"></div>
+        <iframe
+          id="pembaca"
+          class="pembaca"
+          src="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/preview"
+          allow="autoplay"
+          loading="lazy"
+          title="Pembaca PDF Uttamopadesa">
+        </iframe>
 
-    <p class="keterangan" id="jumlah-buku"></p>
-  </aside>
+        <a
+          id="tautan-pdf"
+          class="tautan-pdf"
+          href="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/view"
+          target="_blank"
+          rel="noopener noreferrer">
+          Buka PDF di Tab Baru
+        </a>
+      </section>
 
-  <section class="area-baca">
-    <h3 class="judul-terpilih" id="judul-terpilih">
-      Hakikat Kawruh Sejati
-    </h3>
+    </div>
+  </main>
 
-    <iframe
-      id="pembaca"
-      class="pembaca"
-      src="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/preview"
-      allow="autoplay"
-      loading="lazy">
-    </iframe>
+  <footer>
+    <div>PUSTAKA UTTAMOPADESA</div>
+    <div>Dokumentasi dan penyebarluasan kawruh Uttamopadesa.</div>
+  </footer>
 
-    <a
-      class="tombol"
-      id="buka-pdf"
-      href="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/view"
-      target="_blank"
-      rel="noopener noreferrer">
-      Buka PDF di Tab Baru
-    </a>
-  </section>
+  <script>
+    const buku = [
+      {
+        judul: "Hakikat Kawruh Sejati",
+        id: "1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy"
+      },
+      {
+        judul: "KAWRUH UTTAMOPADESA",
+        id: "1zAFo0VtoENKYFutT5VjEk7Q62rQ8llaF"
+      }
+    ];
 
-</div>
-</main>
+    const daftarBuku = document.getElementById("daftar-buku");
+    const pencarian = document.getElementById("pencarian");
+    const pembaca = document.getElementById("pembaca");
+    const judulTerpilih = document.getElementById("judul-terpilih");
+    const tautanPdf = document.getElementById("tautan-pdf");
 
-<footer>
-<p>© Uttamopadesa | Kawruh dan Laku Kehidupan</p>
-</footer>
+    let bukuAktif = buku[0];
 
-<script>
+    function pilihBuku(item) {
+      bukuAktif = item;
 
-const buku = [
-  {
-    judul: "Hakikat Kawruh Sejati",
-    id: "1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy"
-  },
-  {
-    judul: "KAWRUH UTTAMOPADESA",
-    id: "1zAFo0VtoENKYFutT5VjEk7Q62rQ8llaF"
-  }
-];
+      judulTerpilih.textContent = item.judul;
 
-const daftar = document.getElementById("daftar-buku");
-const pencarian = document.getElementById("cari");
-const pembaca = document.getElementById("pembaca");
-const judulTerpilih = document.getElementById("judul-terpilih");
-const tombolBuka = document.getElementById("buka-pdf");
-const jumlah = document.getElementById("jumlah-buku");
+      pembaca.src =
+        "https://drive.google.com/file/d/" + item.id + "/preview";
 
-let pilihan = 0;
+      tautanPdf.href =
+        "https://drive.google.com/file/d/" + item.id + "/view";
 
-function tampilkanDaftar(kataKunci = ""){
-  daftar.innerHTML = "";
+      tampilkanBuku(pencarian.value);
+    }
 
-  const hasil = buku
-    .map((item, index) => ({...item, index}))
-    .filter(item =>
-      item.judul.toLowerCase().includes(kataKunci.toLowerCase())
-    );
+    function tampilkanBuku(kataKunci = "") {
+      daftarBuku.innerHTML = "";
 
-  hasil.forEach(item => {
-    const tombol = document.createElement("button");
+      const hasil = buku.filter(item =>
+        item.judul.toLowerCase().includes(kataKunci.toLowerCase())
+      );
 
-    tombol.className = "item-buku" +
-      (item.index === pilihan ? " aktif" : "");
+      if (hasil.length === 0) {
+        const pesan = document.createElement("div");
+        pesan.className = "tidak-ditemukan";
+        pesan.textContent = "Buku tidak ditemukan.";
+        daftarBuku.appendChild(pesan);
+        return;
+      }
 
-    tombol.textContent =
-      String(item.index + 1).padStart(2, "0") +
-      ". " + item.judul;
+      hasil.forEach(item => {
+        const tombol = document.createElement("button");
 
-    tombol.onclick = () => pilihBuku(item.index);
+        tombol.type = "button";
+        tombol.className = "tombol-buku";
+        tombol.textContent = item.judul;
 
-    daftar.appendChild(tombol);
-  });
+        if (item.id === bukuAktif.id) {
+          tombol.classList.add("aktif");
+        }
 
-  jumlah.textContent =
-    "Jumlah pustaka: " + buku.length + " buku";
+        tombol.addEventListener("click", () => {
+          pilihBuku(item);
+        });
 
-  if(hasil.length === 0){
-    daftar.textContent = "Judul buku tidak ditemukan.";
-  }
-}
+        daftarBuku.appendChild(tombol);
+      });
+    }
 
-function pilihBuku(index){
-  pilihan = index;
-  const item = buku[index];
+    pencarian.addEventListener("input", () => {
+      tampilkanBuku(pencarian.value);
+    });
 
-  const urlPreview =
-    "https://drive.google.com/file/d/" +
-    item.id + "/preview";
-
-  const urlBuka =
-    "https://drive.google.com/file/d/" +
-    item.id + "/view";
-
-  judulTerpilih.textContent = item.judul;
-  pembaca.src = urlPreview;
-  tombolBuka.href = urlBuka;
-
-  tampilkanDaftar(pencarian.value);
-}
-
-pencarian.addEventListener("input", () => {
-  tampilkanDaftar(pencarian.value);
-});
-
-tampilkanDaftar();
-
-</script>
+    tampilkanBuku();
+  </script>
 
 </body>
 </html>
