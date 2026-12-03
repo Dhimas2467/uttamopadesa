@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ruang Baca | Uttamopadesa</title>
+<title>Perpustakaan Digital | Uttamopadesa</title>
 <meta name="theme-color" content="#244b3c">
 
 <style>
@@ -21,31 +21,18 @@ body{
   color:var(--teks);
   background:var(--krem) url('kertas-kuno.jpg') center top/cover fixed;
 }
-header{
-  padding:22px 16px;
-  text-align:center;
-  color:white;
-  background:var(--hijau);
-}
-.simbol-utama{
-  display:block;
-  width:min(55%,155px);
-  height:auto;
-  margin:0 auto 8px;
-}
-header h1{
-  margin:6px 0 0;
-  font-family:Georgia,"Times New Roman",serif;
-}
-header p{margin:4px 0 0}
 main{
   max-width:1200px;
   margin:auto;
-  padding:22px 17px 35px;
+  padding:25px 17px 35px;
 }
 h2,h3{
   color:var(--hijau);
   font-family:Georgia,"Times New Roman",serif;
+}
+h2{
+  margin-top:0;
+  font-size:28px;
 }
 .tata-letak{
   display:grid;
@@ -132,9 +119,7 @@ footer{
 }
 @media(max-width:760px){
   .tata-letak{grid-template-columns:1fr}
-  .daftar-buku{
-    max-height:260px;
-  }
+  .daftar-buku{max-height:260px}
   .pembaca{
     height:68vh;
     min-height:400px;
@@ -148,17 +133,10 @@ footer{
 
 <body>
 
-<header>
-<img src="simbol-uttamopadesa.png"
-     alt="Simbol Uttamopadesa"
-     class="simbol-utama">
-<h1>RUANG BACA UTTAMOPADESA</h1>
-<p>Dokumentasi dan Pembacaan Pustaka</p>
-</header>
-
 <main>
 
-<h2>Perpustakaan Digital Uttamopadesa</h2>
+<h2>PERPUSTAKAAN DIGITAL</h2>
+
 <p>
 Pilih judul pustaka pada daftar untuk membaca buku secara langsung
 melalui pembaca PDF di halaman ini.
@@ -211,9 +189,6 @@ melalui pembaca PDF di halaman ini.
 </footer>
 
 <script>
-// DAFTAR PUSTAKA
-// Tambahkan buku berikutnya dengan format yang sama.
-
 
 const buku = [
   {
@@ -246,6 +221,7 @@ function tampilkanDaftar(kataKunci = ""){
 
   hasil.forEach(item => {
     const tombol = document.createElement("button");
+
     tombol.className = "item-buku" +
       (item.index === pilihan ? " aktif" : "");
 
@@ -260,7 +236,7 @@ function tampilkanDaftar(kataKunci = ""){
 
   jumlah.textContent =
     "Jumlah pustaka: " + buku.length + " buku";
-  
+
   if(hasil.length === 0){
     daftar.textContent = "Judul buku tidak ditemukan.";
   }
@@ -290,6 +266,7 @@ pencarian.addEventListener("input", () => {
 });
 
 tampilkanDaftar();
+
 </script>
 
 </body>
