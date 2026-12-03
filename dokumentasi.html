@@ -1,66 +1,133 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Landasan Kawruh Uttamopadesa</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 760px;
-      margin: auto;
-      padding: 20px;
-      line-height: 1.7;
-      background: #f5f5f0;
-      color: #26352d;
-    }
-    h1 {
-      text-align: center;
-      color: #24543e;
-    }
-    p {
-      text-align: center;
-    }
-    .menu a {
-      display: block;
-      padding: 14px;
-      margin: 12px 0;
-      background: #24543e;
-      color: white;
-      text-align: center;
-      text-decoration: none;
-      border-radius: 8px;
-    }
-    .menu a:hover {
-      background: #397657;
-    }
-    .back {
-      display: block;
-      margin-top: 25px;
-      text-align: center;
-      color: #24543e;
-    }
-  </style>
-<link rel="stylesheet" href="gaya-artikel.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Baca | Uttamopadesa</title>
+<meta name="theme-color" content="#244b3c">
+
+<style>
+:root{
+  --hijau:#244b3c;
+  --krem:#f8f7f1;
+  --teks:#354252;
+  --emas:#b58b35;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+  color:var(--teks);
+  background:var(--krem) url('kertas-kuno.jpg') center top / cover fixed;
+}
+header{
+  padding:22px 16px;
+  text-align:center;
+  color:white;
+  background:var(--hijau);
+}
+.simbol-utama{
+  display:block;
+  width:min(55%,155px);
+  height:auto;
+  margin:0 auto 8px;
+}
+header h1{
+  margin:6px 0 0;
+  font-family:Georgia,"Times New Roman",serif;
+}
+header p{margin:4px 0 0}
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:22px 17px 35px;
+}
+h2,h3{
+  color:var(--hijau);
+  font-family:Georgia,"Times New Roman",serif;
+}
+.buku{
+  margin:22px 0;
+  padding:18px;
+  background:#fbf8ed;
+  border:1px solid #e8dfc9;
+  border-radius:10px;
+}
+.pembaca{
+  width:100%;
+  height:75vh;
+  min-height:450px;
+  border:1px solid #d8d2c3;
+  border-radius:7px;
+  background:white;
+}
+.tombol{
+  display:inline-block;
+  margin:8px 0;
+  padding:9px 15px;
+  border-radius:7px;
+  background:var(--hijau);
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+.tombol:hover{background:var(--emas)}
+footer{
+  padding:18px 12px;
+  color:white;
+  background:var(--hijau);
+  text-align:center;
+  font-size:13px;
+}
+@media(max-width:560px){
+  .pembaca{height:68vh;min-height:400px}
+  .buku{padding:13px}
+}
+</style>
 </head>
+
 <body>
 
-  <h1>Landasan Kawruh Uttamopadesa</h1>
+<header>
+<img src="simbol-uttamopadesa.png"
+     alt="Simbol Uttamopadesa"
+     class="simbol-utama">
+<h1>RUANG BACA UTTAMOPADESA</h1>
+<p>Dokumentasi dan Pembacaan Pustaka</p>
+</header>
 
-  <p>
-    Halaman landasan pemikiran dan pemahaman dasar
-    Kawruh Uttamopadesa.
-  </p>
+<main>
 
-  <div class="menu">
-    <a href="https://dhimas2467.github.io/uttamopadesa/kasunyatan-sejati.html">Kasunyatan Sejati</a>
-    <a href="https://dhimas2467.github.io/uttamopadesa/filsafat-uttamopadesa.html">Landasan Filsafat</a>
-    <a href="https://dhimas2467.github.io/uttamopadesa/aksioma-dasar-uttamopadesa.html">Aksioma Dasar</a>
-    <a href="https://dhimas2467.github.io/uttamopadesa/aktivitas-kesadaran-dalam-kawruh-uttamopadesa.html">Landasan Kesadaran</a>
-    <a href="https://dhimas2467.github.io/uttamopadesa/nawa-tatananing-panguripan.html">Landasan Tatanan Kehidupan</a>
-  </div>
+<h2>Ruang Baca</h2>
+<p>
+Halaman ini merupakan ruang pembacaan pustaka Uttamopadesa.
+Buku dapat dibaca langsung melalui tampilan pembaca PDF berikut.
+</p>
 
-  <a class="back" href="index.html">← Kembali ke Halaman Utama</a>
+<section class="buku">
+<h3>Hakikat Kawruh Sejati</h3>
+
+<iframe
+  class="pembaca"
+  src="https://drive.google.com/file/d/ID_FILE_GOOGLE_DRIVE/preview"
+  title="Pembacaan Hakikat Kawruh Sejati"
+  allow="autoplay">
+</iframe>
+
+<a class="tombol"
+   href="https://drive.google.com/file/d/ID_FILE_GOOGLE_DRIVE/view"
+   target="_blank"
+   rel="noopener noreferrer">
+   Buka PDF
+</a>
+</section>
+
+</main>
+
+<footer>
+<p>© Uttamopadesa | Kawruh dan Laku Kehidupan</p>
+</footer>
 
 </body>
 </html>
