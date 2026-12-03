@@ -17,9 +17,9 @@
 body{
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
+  line-height:1.6;
   color:var(--teks);
-  background:var(--krem) url('kertas-kuno.jpg') center top / cover fixed;
+  background:var(--krem) url('kertas-kuno.jpg') center top/cover fixed;
 }
 header{
   padding:22px 16px;
@@ -39,7 +39,7 @@ header h1{
 }
 header p{margin:4px 0 0}
 main{
-  max-width:1000px;
+  max-width:1200px;
   margin:auto;
   padding:22px 17px 35px;
 }
@@ -47,14 +47,64 @@ h2,h3{
   color:var(--hijau);
   font-family:Georgia,"Times New Roman",serif;
 }
-.buku{
-  margin:22px 0;
-  padding:18px;
+.tata-letak{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+  align-items:start;
+}
+.katalog,.area-baca{
   background:#fbf8ed;
   border:1px solid #e8dfc9;
   border-radius:10px;
+  padding:17px;
+}
+.katalog h3,.area-baca h3{margin-top:0}
+#cari{
+  width:100%;
+  padding:11px;
+  border:1px solid #d8d2c3;
+  border-radius:7px;
+  font-size:14px;
+  margin-bottom:12px;
+}
+.daftar-buku{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  max-height:600px;
+  overflow-y:auto;
+}
+.item-buku{
+  width:100%;
+  padding:11px;
+  text-align:left;
+  border:1px solid #e5ddca;
+  border-radius:7px;
+  background:#fffdf7;
+  color:var(--teks);
+  cursor:pointer;
+  font-size:14px;
+}
+.item-buku:hover{
+  border-color:var(--emas);
+}
+.item-buku.aktif{
+  background:var(--hijau);
+  color:white;
+  border-color:var(--hijau);
+}
+.keterangan{
+  font-size:13px;
+  color:#777;
+  margin-top:12px;
+}
+.judul-terpilih{
+  margin:0 0 12px;
+  color:var(--hijau);
 }
 .pembaca{
+  display:block;
   width:100%;
   height:75vh;
   min-height:450px;
@@ -64,7 +114,7 @@ h2,h3{
 }
 .tombol{
   display:inline-block;
-  margin:8px 0;
+  margin:10px 0 0;
   padding:9px 15px;
   border-radius:7px;
   background:var(--hijau);
@@ -80,9 +130,18 @@ footer{
   text-align:center;
   font-size:13px;
 }
+@media(max-width:760px){
+  .tata-letak{grid-template-columns:1fr}
+  .daftar-buku{
+    max-height:260px;
+  }
+  .pembaca{
+    height:68vh;
+    min-height:400px;
+  }
+}
 @media(max-width:560px){
-  .pembaca{height:68vh;min-height:400px}
-  .buku{padding:13px}
+  .katalog,.area-baca{padding:13px}
 }
 </style>
 </head>
@@ -99,35 +158,145 @@ footer{
 
 <main>
 
-<h2>Ruang Baca</h2>
+<h2>Perpustakaan Digital Uttamopadesa</h2>
 <p>
-Halaman ini merupakan ruang pembacaan pustaka Uttamopadesa.
-Buku dapat dibaca langsung melalui tampilan pembaca PDF berikut.
+Pilih judul pustaka pada daftar untuk membaca buku secara langsung
+melalui pembaca PDF di halaman ini.
 </p>
 
-<section class="buku">
-<h3>Hakikat Kawruh Sejati</h3>
+<div class="tata-letak">
 
-<iframe
-  class="pembaca"
-  src="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/preview"
-  allow="autoplay"
-  loading="lazy">
-</iframe>
+  <aside class="katalog">
+    <h3>Daftar Buku</h3>
 
-<a class="tombol"
-   href="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/view?usp=drivesdk"
-   target="_blank"
-   rel="noopener noreferrer">
-   Buka PDF
-</a>
-</section>
+    <input
+      type="search"
+      id="cari"
+      placeholder="Cari judul buku..."
+      aria-label="Cari judul buku">
 
+    <div class="daftar-buku" id="daftar-buku"></div>
+
+    <p class="keterangan" id="jumlah-buku"></p>
+  </aside>
+
+  <section class="area-baca">
+    <h3 class="judul-terpilih" id="judul-terpilih">
+      Hakikat Kawruh Sejati
+    </h3>
+
+    <iframe
+      id="pembaca"
+      class="pembaca"
+      src="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/preview"
+      allow="autoplay"
+      loading="lazy">
+    </iframe>
+
+    <a
+      class="tombol"
+      id="buka-pdf"
+      href="https://drive.google.com/file/d/1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy/view"
+      target="_blank"
+      rel="noopener noreferrer">
+      Buka PDF di Tab Baru
+    </a>
+  </section>
+
+</div>
 </main>
 
 <footer>
 <p>© Uttamopadesa | Kawruh dan Laku Kehidupan</p>
 </footer>
+
+<script>
+// DAFTAR PUSTAKA
+// Tambahkan buku berikutnya dengan format yang sama.
+
+const buku = [
+  {
+    judul: "Hakikat Kawruh Sejati",
+    id: "1vo11_gr-BMDtdspAJ5aqM9aKvgSOMOAy"
+  }
+
+  // Contoh penambahan buku:
+  // ,
+  // {
+  //   judul: "Judul Buku Kedua",
+  //   id: "ID_GOOGLE_DRIVE_BUKU_KEDUA"
+  // },
+  // {
+  //   judul: "Judul Buku Ketiga",
+  //   id: "ID_GOOGLE_DRIVE_BUKU_KETIGA"
+  // }
+];
+
+const daftar = document.getElementById("daftar-buku");
+const pencarian = document.getElementById("cari");
+const pembaca = document.getElementById("pembaca");
+const judulTerpilih = document.getElementById("judul-terpilih");
+const tombolBuka = document.getElementById("buka-pdf");
+const jumlah = document.getElementById("jumlah-buku");
+
+let pilihan = 0;
+
+function tampilkanDaftar(kataKunci = ""){
+  daftar.innerHTML = "";
+
+  const hasil = buku
+    .map((item, index) => ({...item, index}))
+    .filter(item =>
+      item.judul.toLowerCase().includes(kataKunci.toLowerCase())
+    );
+
+  hasil.forEach(item => {
+    const tombol = document.createElement("button");
+    tombol.className = "item-buku" +
+      (item.index === pilihan ? " aktif" : "");
+
+    tombol.textContent =
+      String(item.index + 1).padStart(2, "0") +
+      ". " + item.judul;
+
+    tombol.onclick = () => pilihBuku(item.index);
+
+    daftar.appendChild(tombol);
+  });
+
+  jumlah.textContent =
+    "Jumlah pustaka: " + buku.length + " buku";
+  
+  if(hasil.length === 0){
+    daftar.textContent = "Judul buku tidak ditemukan.";
+  }
+}
+
+function pilihBuku(index){
+  pilihan = index;
+  const item = buku[index];
+
+  const urlPreview =
+    "https://drive.google.com/file/d/" +
+    item.id + "/preview";
+
+  const urlBuka =
+    "https://drive.google.com/file/d/" +
+    item.id + "/view";
+
+  judulTerpilih.textContent = item.judul;
+  pembaca.src = urlPreview;
+  tombolBuka.href = urlBuka;
+
+  tampilkanDaftar(pencarian.value);
+}
+
+pencarian.addEventListener("input", () => {
+  tampilkanDaftar(pencarian.value);
+});
+
+tampilkanDaftar();
+</script>
 
 </body>
 </html>
