@@ -49,22 +49,27 @@
       font-size: 19px;
     }
 
-    .pencarian {
-      width: 100%;
-      padding: 11px 12px;
+    /* JUMLAH BUKU */
+
+    .jumlah-buku {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
       margin-bottom: 13px;
-      border: 1px solid #b9aa87;
+      background: #f8f3e6;
+      border: 1px solid #d5c9aa;
       border-radius: 5px;
-      background: #fffdf7;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      color: #302b21;
+      font-size: 15px;
     }
 
-    .pencarian:focus {
-      border-color: #244b3c;
-      box-shadow: 0 0 0 2px rgba(36, 75, 60, 0.12);
+    .jumlah-buku strong {
+      color: #244b3c;
+      font-size: 20px;
     }
+
+    /* DAFTAR BUKU */
 
     .daftar-buku {
       display: flex;
@@ -103,12 +108,7 @@
       color: #fff;
     }
 
-    .tidak-ditemukan {
-      padding: 12px 5px;
-      color: #776c57;
-      font-size: 14px;
-      font-style: italic;
-    }
+    /* RUANG BACA */
 
     .judul-terpilih {
       margin: 0 0 14px;
@@ -143,6 +143,8 @@
       background: #35654f;
     }
 
+    /* FOOTER */
+
     footer {
       margin-top: 30px;
       padding: 18px 15px;
@@ -152,6 +154,8 @@
       font-size: 13px;
       line-height: 1.6;
     }
+
+    /* TAMPILAN MOBILE */
 
     @media (max-width: 760px) {
       main {
@@ -185,22 +189,24 @@
     <div class="tata-letak">
 
       <!-- KATALOG PUSTAKA -->
+
       <section class="panel">
+
         <h3>Katalog Pustaka</h3>
 
-        <input
-          type="search"
-          id="pencarian"
-          class="pencarian"
-          placeholder="Cari judul buku..."
-          aria-label="Cari judul buku"
-        >
+        <div class="jumlah-buku">
+          <span>Jumlah Buku</span>
+          <strong id="jumlah-buku">0</strong>
+        </div>
 
         <div id="daftar-buku" class="daftar-buku"></div>
+
       </section>
 
       <!-- RUANG BACA -->
+
       <section class="panel">
+
         <h3>Ruang Baca</h3>
 
         <h4 id="judul-terpilih" class="judul-terpilih">
@@ -224,10 +230,13 @@
           rel="noopener noreferrer">
           Buka PDF di Tab Baru
         </a>
+
       </section>
 
     </div>
   </main>
+
+  <!-- FOOTER -->
 
   <footer>
     <div>PUSTAKA UTTAMOPADESA</div>
@@ -235,6 +244,9 @@
   </footer>
 
   <script>
+
+    /* DATA KATALOG BUKU */
+
     const buku = [
       {
         judul: "HAKIKAT KAWRUH SEJATI",
@@ -263,51 +275,71 @@
       {
         judul: "KAWRUH SEJATI DAN SPIRITUALITAS",
         id: "1Gm8EWmFUbcS6dZMvcncoI9_SImHEDkGK"
-      }  
+      }
     ];
 
-    const daftarBuku = document.getElementById("daftar-buku");
-    const pencarian = document.getElementById("pencarian");
-    const pembaca = document.getElementById("pembaca");
-    const judulTerpilih = document.getElementById("judul-terpilih");
-    const tautanPdf = document.getElementById("tautan-pdf");
+    /* ELEMEN HALAMAN */
+
+    const daftarBuku =
+      document.getElementById("daftar-buku");
+
+    const pembaca =
+      document.getElementById("pembaca");
+
+    const judulTerpilih =
+      document.getElementById("judul-terpilih");
+
+    const tautanPdf =
+      document.getElementById("tautan-pdf");
+
+    const jumlahBuku =
+      document.getElementById("jumlah-buku");
+
+    /* JUMLAH BUKU OTOMATIS */
+
+    jumlahBuku.textContent = buku.length;
+
+    /* BUKU AKTIF */
 
     let bukuAktif = buku[0];
 
+    /* MEMILIH BUKU */
+
     function pilihBuku(item) {
+
       bukuAktif = item;
 
       judulTerpilih.textContent = item.judul;
 
       pembaca.src =
-        "https://drive.google.com/file/d/" + item.id + "/preview";
+        "https://drive.google.com/file/d/" +
+        item.id +
+        "/preview";
 
       tautanPdf.href =
-        "https://drive.google.com/file/d/" + item.id + "/view";
+        "https://drive.google.com/file/d/" +
+        item.id +
+        "/view";
 
-      tampilkanBuku(pencarian.value);
+      tampilkanBuku();
+
     }
 
-    function tampilkanBuku(kataKunci = "") {
+    /* MENAMPILKAN DAFTAR BUKU */
+
+    function tampilkanBuku() {
+
       daftarBuku.innerHTML = "";
 
-      const hasil = buku.filter(item =>
-        item.judul.toLowerCase().includes(kataKunci.toLowerCase())
-      );
+      buku.forEach(item => {
 
-      if (hasil.length === 0) {
-        const pesan = document.createElement("div");
-        pesan.className = "tidak-ditemukan";
-        pesan.textContent = "Buku tidak ditemukan.";
-        daftarBuku.appendChild(pesan);
-        return;
-      }
-
-      hasil.forEach(item => {
-        const tombol = document.createElement("button");
+        const tombol =
+          document.createElement("button");
 
         tombol.type = "button";
+
         tombol.className = "tombol-buku";
+
         tombol.textContent = item.judul;
 
         if (item.id === bukuAktif.id) {
@@ -319,14 +351,15 @@
         });
 
         daftarBuku.appendChild(tombol);
+
       });
+
     }
 
-    pencarian.addEventListener("input", () => {
-      tampilkanBuku(pencarian.value);
-    });
+    /* TAMPILKAN KATALOG PERTAMA KALI */
 
     tampilkanBuku();
+
   </script>
 
 </body>
